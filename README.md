@@ -23,13 +23,19 @@ Fogless is an existing Solana intelligence product ([fogless.xyz](https://fogles
 - **Single-Token Price & Pool Depth Check (`/price-check?mint=&size=`):** Resolves a Solana mint or `$SYMBOL`, compares both prices, and evaluates an order size as a percentage of pool reserve.
 - **Keyless MCP Endpoint (`/mcp`, `/llms.txt`):** Exposes `price_check` over Streamable HTTP JSON-RPC so AI agents can verify token pricing grounded in two independent sources.
 
-## How CoinGecko API is used
+## Deep CoinGecko API integration across Fogless
 
-All CoinGecko calls run strictly server-side with `COINGECKO_API_KEY` (never exposed to the browser):
+CoinGecko API is deeply integrated across the entire [Fogless](https://fogless.xyz) intelligence stack — not as a single widget, but as an independent market-truth layer across live discovery, single/batch agent pricing, and historical wallet forensics. All CoinGecko calls run strictly server-side with `COINGECKO_API_KEY` (auto-selecting `x-cg-pro-api-key` on Pro or `x-cg-demo-api-key` on Demo, never exposed to the browser):
 
-- `GET /onchain/networks/solana/new_pools?page=1..5` — Fetches the newest Solana liquidity pools, reserve USD, 24h volume, and pool creation timestamps.
-- `GET /onchain/networks/solana/tokens/multi/{addresses}` — Batch-fetches live USD price, 24h volume, liquidity reserve, and market cap for every token in the cohort or single-token check.
-- Attribution: **Data by [CoinGecko API](https://www.coingecko.com/en/api)** appears on every page, table column, Markdown report, and MCP tool response.
+| Layer | CoinGecko Endpoint | Role in Fogless |
+| --- | --- | --- |
+| **Long Tail Cohort Study** (`/long-tail`, `/api/long-tail?format=md`) | `GET /onchain/networks/new_pools?networks=solana&page=1..5` | Discovers Solana's newest liquidity pools with reserve USD, 24h volume, and pool creation timestamps |
+| **Two-Source & Depth Pricing** (`/price-check`, MCP `price_check`) | `GET /onchain/networks/solana/tokens/multi/{addresses}` | Batch-fetches live USD price, pool liquidity reserve, 24h volume, and market cap; joined against Jupiter to expose blind spots and order-size impact |
+| **AI Agent & Ask Batch Pricing** (production `fogless.xyz/mcp` & `/ask`) | `GET /onchain/networks/solana/tokens/multi/{addresses}` | Powers `price_check_batch` (up to 30 Solana tokens in one CoinGecko + Jupiter batch, 0 Solana RPC calls) alongside keyless `price_check` |
+| **Historical Wallet & Swap Forensics** (production `fogless.xyz/ask` & Engine) | `GET /coins/solana/market_chart/range` & `/coins/solana/contract/{mint}/market_chart/range` | Primary historical USD quote source (cached in SQLite for completed windows) for wallet peaks (*"When was this wallet worth the most?"*), dated wallet rankings, and historical swap valuation |
+
+- **Caching & Integrity:** 60-second TTL caching + rate-limit handling on live on-chain endpoints, immutable caching on completed historical windows, honest `—` dashes whenever a token cannot be priced (never `$0`), and zero trade advice.
+- **Attribution:** **Data by [CoinGecko API](https://www.coingecko.com/en/api)** appears on every web page, table column, Markdown report, `/ask` card, and MCP JSON-RPC response.
 
 ## How Solana is used
 
