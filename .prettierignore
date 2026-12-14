@@ -1,0 +1,8 @@
+node_modules
+.next
+storybook-static
+coverage
+package-lock.json
+public
+tests/fixtures
+docs/**/*.svg

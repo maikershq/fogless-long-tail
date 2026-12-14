@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@import '../styles/maikers-tokens.css';
+@import '../styles/fogless-layer.css';
+
+/*
+ * Tailwind theme mapped onto the Maikers identity kit (--mk-*) plus the Fogless product layer (--fg-*).
+ * Kit rules kept: ink ground, one gold accent, sharp or fully round corners, Space Mono for headings,
+ * labels and numbers, system sans for long text, no gradients or glows on marks.
+ */
+@theme inline {
+  --color-ink: var(--mk-ink);
+  --color-coal: var(--mk-neutral-coal);
+  --color-slate: var(--mk-neutral-slate);
+  --color-ash: var(--mk-neutral-ash);
+  --color-cream: var(--mk-cream);
+  --color-gold: var(--mk-gold);
+  --color-gold-deep: var(--mk-gold-deep);
+  --color-ok: var(--mk-state-ok);
+  --color-warn: var(--mk-state-warn);
+  --color-stop: var(--mk-state-stop);
+  --color-note: var(--mk-state-note);
+  --color-divergence: var(--fg-divergence);
+  --color-raised: var(--fg-raised);
+  --color-hairline: var(--fg-hairline);
+  --color-fog: var(--fg-fog);
+
+  --font-display: var(--font-space-mono), 'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: var(--mk-font-text);
+  --font-mono: var(--font-space-mono), 'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius-none: 0;
+  --radius-full: 9999px;
+
+  --ease-open: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --animate-fog-lift: fog-lift 900ms var(--ease-open) both;
+  --animate-horizon-draw: horizon-draw 600ms var(--ease-open) both;
+  --animate-rise: rise 600ms var(--ease-open) both;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--mk-ink);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--mk-ink);
+    color: var(--mk-cream);
+    font-family: var(--mk-font-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--mk-gold);
+    color: var(--mk-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mk-gold);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer components {
+  /* A label is capitals in Space Mono Bold, spaced by 12 percent of its size (Maikers kit). */
+  .label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .panel {
+    background: var(--fg-raised);
+    border: 1px solid var(--fg-hairline);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--fg-hairline);
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--fg-hairline);
+  }
+}
+
+/*
+ * The orbital stage runs behind both the home page and /sync. They are separate documents (the
+ * dashboard is proxied), so the only way to hide the seam is to crossfade the two snapshots instead
+ * of flashing white. Chrome and Edge do this; elsewhere the navigation is simply instant.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+}

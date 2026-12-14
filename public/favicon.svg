@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="fogless-small-title fogless-small-desc">
+  <title id="fogless-small-title">Fogless Small Icon And Favicon</title>
+  <desc id="fogless-small-desc">Simplified Parted Horizon app icon inside a dark Ink rounded square with wider channels for 16px to 64px legibility.</desc>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="#0A0A0C" stroke="#28272D" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <path d="M 50.08 91.62 A 86.0 86.0 0 0 1 205.92 91.62 Z" fill="#F4EDE0"/>
+  <path d="M 43.61 111.46 H 113.21 A 19.85 19.85 0 0 0 113.21 137.92 H 42.57 A 86.0 86.0 0 0 1 43.61 111.46 Z" fill="#E8B84A"/>
+  <path d="M 142.79 111.46 H 212.39 A 86.0 86.0 0 0 1 213.43 137.92 H 142.79 A 19.85 19.85 0 0 0 142.79 111.46 Z" fill="#E8B84A"/>
+  <circle cx="128.0" cy="124.69" r="11.16" fill="#E62632"/>
+  <path d="M 47.32 157.77 H 208.68 A 86.0 86.0 0 0 1 47.32 157.77 Z" fill="#F4EDE0"/>
+</svg>

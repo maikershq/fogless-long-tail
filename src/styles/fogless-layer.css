@@ -1,0 +1,176 @@
+/*
+ * Fogless product layer on top of the Maikers kit.
+ * Divergence crimson is surgical only: a live dot, an anomaly mark, a single spike. Never a background or glow.
+ */
+:root {
+  --fg-divergence: #e62632;
+  --fg-raised: var(--mk-neutral-coal);
+  --fg-hairline: #26262c;
+  --fg-fog: rgba(244, 237, 224, 0.06);
+  --fg-cream-dim: rgba(244, 237, 224, 0.62);
+  --fg-gold-dim: rgba(232, 184, 74, 0.18);
+}
+
+@keyframes fog-lift {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(6px);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes horizon-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes strata-lift {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.fog-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 237, 224, 0.04) 0%,
+    rgba(244, 237, 224, 0.1) 50%,
+    rgba(244, 237, 224, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.8s linear infinite;
+}
+
+.flow-dash {
+  stroke-dasharray: 2 6;
+  animation: flow-dash 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A chart line drawing itself in once, on first paint. Needs pathLength="1" on the path. */
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.line-draw {
+  stroke-dasharray: 1;
+  animation: line-draw 1.4s var(--ease-open) both;
+}
+
+/* A dial needle sweeping from the start of its arc to its value. Set --needle-to on the element. */
+@keyframes needle-sweep {
+  from {
+    transform: rotate(-135deg);
+  }
+  to {
+    transform: rotate(var(--needle-to));
+  }
+}
+
+.needle-sweep {
+  transform: rotate(var(--needle-to));
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: needle-sweep 1.4s var(--ease-open) both;
+}
+
+/* A ring widening and fading from a point: the newest mark on a live chart. */
+@keyframes ripple {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 1.8s var(--ease-open) infinite;
+}
+
+/* Caret for the hero typewriter. The reduced-motion block above freezes it, which is correct. */
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret-blink 1.1s steps(1, end) infinite;
+}
